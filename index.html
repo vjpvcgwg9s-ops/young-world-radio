@@ -94,6 +94,54 @@ function populate(){
  $('free').setAttribute('aria-pressed',String(!sample));$('doubao').setAttribute('aria-pressed',String(sample))
  $('save').download='少年看世界-'+issue.date+(sample?'-温柔小雅':'-晓晓')+'.mp3'
 }
+async function track(url,turn){
+ const step=512*1024
+ const opts=ms=>AbortSignal.timeout?{signal:AbortSignal.timeout(ms)}:{}
+ const check=()=>{if(turn!==seq)throw Error('已切换节目')}
+ let total=0,loaded=0
+ async function chunk(start){
+  for(let attempt=0;attempt<2;attempt++){
+   check()
+   try{
+    const end=total?Math.min(total,start+step)-1:step-1
+    const r=await fetch(url,{headers:{Range:'bytes='+start+'-'+end},...opts(35000)})
+    if(r.status===200&&start===0)return new Uint8Array(await r.arrayBuffer())
+    const fields=/^bytes (\d+)-(\d+)\/(\d+)$/.exec(r.headers.get('Content-Range')||'')
+    if(r.status!==206||!fields||+fields[1]!==start||+fields[2]!==end||+fields[3]>12000000||+fields[3]<=end||(total&&total!==+fields[3]))throw Error('range')
+    const bytes=new Uint8Array(await r.arrayBuffer())
+    if(bytes.length!==end-start+1)throw Error('size')
+    total=+fields[3];loaded+=bytes.length
+    check()
+    $('status').textContent='正在载入整期音频 · '+Math.round(loaded*100/total)+'%'
+    return bytes
+   }catch(e){if(attempt)throw e}
+  }
+ }
+ let stopped=false
+ try{
+  const first=await chunk(0)
+  if(!total)return first
+  const all=new Uint8Array(total)
+  all.set(first)
+  let pos=step
+  async function worker(){
+   while(!stopped&&pos<total){
+    const start=pos
+    pos+=step
+    all.set(await chunk(start),start)
+   }
+  }
+  await Promise.all([worker(),worker(),worker()])
+  return all
+ }catch{
+  stopped=true
+  check()
+  $('status').textContent='分段载入失败，正在重新下载整期…'
+  const r=await fetch(url,{cache:'reload',...opts(240000)})
+  if(!r.ok)throw Error('network')
+  return new Uint8Array(await r.arrayBuffer())
+ }
+}
 const fragment=new URLSearchParams(location.hash.slice(1)).get('k')
 const unlock=async()=>{
  if(!fragment||!/^[A-Za-z0-9_-]{43}$/.test(fragment))throw Error('family link')
@@ -105,24 +153,13 @@ async function get(url,binary=false){
  const secret=await unlock()
  const index=url==='days'
  const suffix=index?'?v='+Math.floor(Date.now()/60000):''
- const res=await fetch(url+'.bin'+suffix,{cache:index?'no-store':'default',...(AbortSignal.timeout?{signal:AbortSignal.timeout(binary?240000:55000)}:{})})
- if(!res.ok)throw Error('节目暂不可用')
  let data
- const size=Number(res.headers.get('content-length'))
- if(binary&&size>0&&size<12000000&&res.body?.getReader){
-  const stream=res.body.getReader()
-  data=new Uint8Array(size)
-  let offset=0
-  while(true){
-   const {done,value}=await stream.read()
-   if(turn!==seq){await stream.cancel();throw Error('已切换节目')}
-   if(done)break
-   data.set(value,offset)
-   offset+=value.length
-   $('status').textContent='正在载入整期音频 · '+Math.round(offset*100/size)+'%'
-  }
-  if(offset!==size)throw Error('下载不完整')
- }else data=new Uint8Array(await res.arrayBuffer())
+ if(binary)data=await track(url+'.bin',turn)
+ else{
+  const res=await fetch(url+'.bin'+suffix,{cache:index?'no-store':'default',...(AbortSignal.timeout?{signal:AbortSignal.timeout(55000)}:{})})
+  if(!res.ok)throw Error('节目暂不可用')
+  data=new Uint8Array(await res.arrayBuffer())
+ }
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:new TextEncoder().encode(url)},secret,data.slice(12))
  if(binary)return new Blob([plain],{type:'audio/mpeg'})
  const result=JSON.parse(new TextDecoder().decode(plain))
