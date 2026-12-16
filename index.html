@@ -101,12 +101,28 @@ const unlock=async()=>{
  return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
 }
 async function get(url,binary=false){
+ const turn=seq
  const secret=await unlock()
  const index=url==='days'
  const suffix=index?'?v='+Math.floor(Date.now()/60000):''
- const res=await fetch(url+'.bin'+suffix,{cache:index?'no-store':'default',...(AbortSignal.timeout?{signal:AbortSignal.timeout(55000)}:{})})
+ const res=await fetch(url+'.bin'+suffix,{cache:index?'no-store':'default',...(AbortSignal.timeout?{signal:AbortSignal.timeout(binary?240000:55000)}:{})})
  if(!res.ok)throw Error('节目暂不可用')
- const data=new Uint8Array(await res.arrayBuffer())
+ let data
+ const size=Number(res.headers.get('content-length'))
+ if(binary&&size>0&&size<12000000&&res.body?.getReader){
+  const stream=res.body.getReader()
+  data=new Uint8Array(size)
+  let offset=0
+  while(true){
+   const {done,value}=await stream.read()
+   if(turn!==seq){await stream.cancel();throw Error('已切换节目')}
+   if(done)break
+   data.set(value,offset)
+   offset+=value.length
+   $('status').textContent='正在载入整期音频 · '+Math.round(offset*100/size)+'%'
+  }
+  if(offset!==size)throw Error('下载不完整')
+ }else data=new Uint8Array(await res.arrayBuffer())
  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:new TextEncoder().encode(url)},secret,data.slice(12))
  if(binary)return new Blob([plain],{type:'audio/mpeg'})
  const result=JSON.parse(new TextDecoder().decode(plain))
