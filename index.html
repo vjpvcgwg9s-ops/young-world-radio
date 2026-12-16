@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcf8ee"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>少年看世界 · 晨间电台</title>
+<style>
+*{box-sizing:border-box}body{background:#fcf8ee;color:#132f48;margin:0;font:16px/1.6 -apple-system,"PingFang SC",sans-serif}main{width:min(680px,92%);margin:auto;padding:18px 0 52px}header,.row,.controls,summary,.top{display:flex;align-items:center;justify-content:space-between}header{margin:0 2px 17px}b{font-weight:750}header b{display:flex;align-items:center;gap:7px;font-size:20px;letter-spacing:1px}button,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{padding:0;border:0;background:none}select{position:absolute;inset:0;opacity:0;width:100%}label{position:relative;font-size:14px;border:1px solid #c8d2ce;border-radius:24px;padding:8px 13px;background:#fffdf8}article{background:white;border-radius:26px;overflow:hidden;box-shadow:0 6px 23px #193c5710;border:1px solid #e3e8de}.scene{background:#abe3ef;position:relative;height:182px;overflow:hidden}.scene svg{height:100%;width:100%;position:absolute;bottom:0;right:0}.caption{position:absolute;left:6%;top:16%;color:#103958}.caption span{font-size:13px;font-weight:600;letter-spacing:2px}.caption strong{display:block;font-size:clamp(26px,6.8vw,37px);letter-spacing:1px}.caption small{display:block;letter-spacing:1px;font-size:14px;font-weight:500}.panel{padding:16px 6% 15px}.top{gap:8px}.top b{font-size:17px}.tag{white-space:nowrap;color:#257057;font-size:12px;background:#e4f6ea;padding:4px 9px;border-radius:20px}input{display:block;width:100%;margin:9px 0 0;accent-color:#096878;min-height:26px}.row,.controls small,.num,time,footer{font-size:13px;color:#546778;font-variant-numeric:tabular-nums}.controls{justify-content:center;gap:32px;margin:-4px 0 9px}.controls button{min-width:44px;min-height:44px;display:grid;place-items:center}.play{background:#103957;color:white;border-radius:50%;width:66px;height:66px;box-shadow:0 4px 0 #0c2844}.play:disabled{opacity:.5}.play svg{width:32px;height:32px}#status{text-align:center;font-size:13px;color:#276a60;padding:5px 0;min-height:30px;display:block;width:100%}h2{font-size:19px;margin:22px 5px 9px}section{padding:0 5%;background:#fffef9;border:1px solid #e2e6dd;border-radius:21px}section button{display:flex;align-items:center;width:100%;text-align:left;gap:12px;padding:14px 0;font-size:15px;font-weight:550}section button+button{border-top:1px solid #eef0ea}.num{background:#fff0c7;display:grid;place-items:center;width:31px;height:31px;flex:none;border-radius:11px;color:#775016;font-size:14px;font-weight:650}time{margin-left:auto}button.active{color:#027468}.active .num{background:#147669;color:white}aside{margin:16px 0;padding:17px 6%;background:#ffedbb;border-radius:20px}aside button{font-weight:700;font-size:17px}p{margin:7px 0}summary{cursor:pointer;font-weight:650;padding:14px 0}summary:after{content:'＋'}details[open] summary:after{content:'−'}details{padding:0 5% 3px;background:white;border-radius:20px}a{color:#006961}details div{padding-bottom:18px}footer{text-align:center;margin-top:20px}#save{display:block;text-align:center;font-size:14px;margin:18px 0}#fresh{width:100%;padding:10px;background:#ffe28c;border-radius:20px;margin-bottom:16px}
+@media(max-width:515px){.scene{height:158px}.scene svg{width:130%;right:-2%}.caption{left:5%;top:15%}.top b{font-size:15px}.controls{gap:19px}.panel{padding:14px 5% 10px}.top{min-height:32px}.tag{font-size:11px;padding:4px 6px}section button{gap:8px;font-size:14px}header b{font-size:18px}label{font-size:13px}}
+@media(max-width:370px){.scene{height:129px}.caption strong{font-size:23px}.caption small{font-size:12px}.scene svg{right:-4%}.caption{top:11%}}
+@media(min-width:516px){.scene{height:222px}.caption{top:13%}}
+#versions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 10px 14px;font-size:14px}
+#versions button{padding:10px 15px;border-radius:24px;background:#e8f1f3}#versions button[aria-pressed=true]{background:#143951;color:white}
+#versions[hidden],#save[hidden]{display:none}#save{padding:10px 0;margin:0 auto 5px}
+</style>
+<main><header><b><svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#ffcb55"/><g fill="none" stroke="#133957" stroke-width="2.4" stroke-linecap="round"><path d="M8 17v1m4-5v9m5-14v18m5-14v9m4-5v2"/></g></svg>少年看世界</b><label>历史回听 ﹀<select id="history" aria-label="选择节目日期"></select></label></header>
+<button id="fresh" hidden>新一期已上线，点这里收听</button>
+<article><div class="scene">
+<svg viewBox="0 0 620 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<rect width="620" height="200" fill="#abe3ef"/>
+<path fill="#fffdf3" d="M275 74q1-16 18-15q16-32 40-8q17-3 20 11q11-2 13 12ZM542 51q0-12 13-13q14-34 41-8q21-3 24 21Z"/>
+<g stroke="#1d5061" fill="none" stroke-width="3" stroke-linecap="round"><path d="M365 31q9 0 13 8q4-9 13-9"/></g>
+<circle cx="477" cy="106" r="67" fill="#ffcb50"/><path d="M403 108a74 74 0 0 1 148 0" fill="none" stroke="#123753" stroke-width="10"/>
+<g fill="#18445e" stroke="#14344e" stroke-width="4"><rect x="392" y="87" width="25" height="48" rx="11"/><rect x="537" y="87" width="25" height="48" rx="11"/></g>
+<g stroke="#18394d" stroke-width="4.8" fill="none" stroke-linecap="round"><path d="M439 100q7-14 15 0m43 0q7-14 15 0m-48 11q12 17 24 0"/></g>
+<g fill="#fa8f53"><ellipse cx="440" cy="113" rx="10" ry="5"/><ellipse cx="511" cy="113" rx="10" ry="5"/></g>
+<path d="M0 149Q95 116 192 157T420 147T620 123V200H0" fill="#6bbcb6"/>
+<path d="M0 165Q130 131 299 173T620 135V200H0" fill="#2f938b"/>
+<path d="M0 182Q97 169 211 196Q274 152 435 174T620 163V200H0" fill="#145869"/>
+<path d="M203 200Q260 175 357 174Q270 182 254 200" fill="#ffdf85"/>
+</svg><div class="caption"><span>晨间电台</span><strong id="date">早上好</strong><small id="weekday">每天早上七点</small></div></div>
+<div class="panel"><div class="top"><b id="now">正在取回节目…</b><span id="speaker" class="tag">AI 语音 · 晓晓</span></div>
+<input type="range" aria-label="播放进度" id="seek" min="0" max="720" step=".1" value="0">
+<div class="row"><span id="time">00:00</span><span id="duration">12:00</span></div>
+<div class="controls"><button id="back" aria-label="后退15秒"></button><button id="play" class="play" aria-label="播放" disabled></button><button id="next" aria-label="前进15秒"></button></div>
+<button id="status" disabled>正在载入整期音频…</button><audio id="audio" playsinline preload="auto"></audio></div><div id="versions" hidden><button id="free">A · 晓晓</button><button id="doubao">B · 豆包小雅</button></div>
+<a id="save" download hidden>下载本期 MP3</a></article>
+<h2>本期五条新闻</h2><section id="stories"></section>
+<aside><button id="question">今日思考题　▷</button><p id="ask"></p></aside>
+<details><summary>听读稿和新闻来源</summary><div id="transcript"></div></details>
+<footer>12 月 17 至 23 日试播 · 早上 7 点更新 · 每期约 12 分钟<br>少年看世界　为 8 到 12 岁的你制作</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), player=$('audio'), play=$('play'), hist=$('history')
+const clock=s=>[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':')
+const icon=d=>'<svg viewBox="0 0 32 32" fill="currentColor"><path d="'+d+'"/></svg>'
+for(const [id,dir] of [['back',-1],['next',1]]){
+ $(id).innerHTML='<svg width="36" height="36" viewBox="0 0 36 36"><path d="M10 8a13 13 0 1 1-4 8M10 2v7h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" transform="translate('+(dir>0?36:0)+',0) scale('+(-dir)+' 1)"/><text x="18" y="24" fill="currentColor" font-size="13" text-anchor="middle" font-weight="600">15</text></svg>'
+ $(id).onclick=()=>jump(player.currentTime+dir*15)
+}
+let issue,blob,seq=0,seen='',sample=false
+const progressKey=()=>issue.date+(sample?'-sample':'')
+function state(){
+ play.innerHTML=icon(player.paused?'M8 4L28 16L8 28Z':'M7 5H14V27H7ZM19 5H26V27H19Z')
+ play.setAttribute('aria-label',player.paused?'播放':'暂停')
+}
+function update(){
+ if(!issue||play.disabled)return
+ const t=player.currentTime||0,i=issue.parts.filter(p=>p.start<=t+.02).length-1
+ $('seek').value=t;$('time').textContent=clock(t)
+ $('now').textContent=issue.parts[i].title
+ ;[...$('stories').children].forEach((b,k)=>b.classList.toggle('active',k+1===i))
+ try{if(t>1)localStorage.setItem(progressKey(),t>issue.seconds-2?0:t)}catch{}
+}
+async function toggle(){
+ if(!player.paused)return player.pause()
+ try{await player.play()}catch{$('status').textContent='播放失败，点这里重新载入';$('status').disabled=false}
+}
+function jump(t,start=false){
+ if(play.disabled)return
+ player.currentTime=Math.max(0,Math.min(t,issue.seconds-.1))
+ if(start&&player.paused)toggle()
+ update()
+}
+function node(parent,name,text){const el=document.createElement(name);el.textContent=text;parent.append(el);return el}
+function populate(){
+ const date=new Date(issue.date+'T08:00:00+08:00'),parts=issue.parts
+ $('date').textContent=(date.getUTCMonth()+1)+'月'+date.getUTCDate()+'日'
+ $('weekday').textContent='星期'+'日一二三四五六'[date.getUTCDay()]+' · 五条新闻'
+ $('stories').replaceChildren();$('transcript').replaceChildren()
+ parts.forEach((p,i)=>{
+  if(i>0&&i<6){
+   let b=node($('stories'),'button','')
+   node(b,'span','0'+i).className='num';node(b,'span',p.title);node(b,'time',clock(p.start));b.onclick=()=>jump(p.start,true)
+  }
+  node($('transcript'),'b',p.title)
+  p.text.split('\n').forEach(t=>node($('transcript'),'p',t))
+  if(p.url){const a=node($('transcript'),'a',p.source+' · '+p.published+' ↗');a.href=p.url;a.rel='noreferrer';a.target='_blank'}
+  node($('transcript'),'hr','')
+ })
+ $('ask').textContent=parts[6].text.split('\n').find(t=>t.includes('？'))
+ $('question').onclick=()=>jump(parts[6].start,true)
+ $('duration').textContent=clock(Math.round(issue.seconds));$('seek').max=issue.seconds
+ $('versions').hidden=issue.date!=='2026-12-16'
+ $('speaker').textContent=sample?'AI 语音 · 豆包小雅':'AI 语音 · 晓晓'
+ $('free').setAttribute('aria-pressed',String(!sample));$('doubao').setAttribute('aria-pressed',String(sample))
+ $('save').download='少年看世界-'+issue.date+(sample?'-温柔小雅':'-晓晓')+'.mp3'
+}
+const fragment=new URLSearchParams(location.hash.slice(1)).get('k')
+const unlock=async()=>{
+ if(!fragment||!/^[A-Za-z0-9_-]{43}$/.test(fragment))throw Error('family link')
+ const raw=Uint8Array.from(atob(fragment.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
+ return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+}
+async function get(url,binary=false){
+ const secret=await unlock()
+ const index=url==='days'
+ const suffix=index?'?v='+Math.floor(Date.now()/60000):''
+ const res=await fetch(url+'.bin'+suffix,{cache:index?'no-store':'default',...(AbortSignal.timeout?{signal:AbortSignal.timeout(55000)}:{})})
+ if(!res.ok)throw Error('节目暂不可用')
+ const data=new Uint8Array(await res.arrayBuffer())
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:new TextEncoder().encode(url)},secret,data.slice(12))
+ if(binary)return new Blob([plain],{type:'audio/mpeg'})
+ const result=JSON.parse(new TextDecoder().decode(plain))
+ if(index){
+  const latest=new Date(Date.now()+3600000).toISOString().slice(0,10)
+  return result.filter(d=>d<=latest)
+ }
+ return result
+}
+async function load(day,trial=false){
+ $('save').hidden=true
+ const token=++seq
+ play.disabled=true;player.pause();$('status').disabled=true;$('status').textContent='正在载入整期音频…'
+ try{
+  if(!day){
+   const dates=await get('days');day=seen=dates[0]
+   if(!day)throw Error('empty')
+   hist.replaceChildren(...dates.map(d=>new Option(d,d)))
+  }
+  if(trial&&[...hist.options].some(o=>o.value==='2026-12-16'))day=hist.value='2026-12-16'
+  const name=trial&&day==='2026-12-16'?'sample':day
+  const info=await get(name+'.json')
+  if(token!==seq)return
+  sample=name==='sample';issue=info;populate();$('now').textContent=info.parts[0].title
+  const full=await get(name+'.mp3',true)
+  if(token!==seq)return
+  if(blob)URL.revokeObjectURL(blob)
+  blob=URL.createObjectURL(full)
+  $('save').href=blob;$('save').hidden=false
+  player.onloadedmetadata=()=>{
+   if(token!==seq)return
+   play.disabled=false
+   try{jump(Number(localStorage.getItem(progressKey()))||0)}catch{}
+   $('status').textContent='✓ 整期已载入，保持本页打开即可离线听'
+   if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:'少年看世界 · '+day,artist:'晨间电台'})
+  }
+  player.onerror=()=>{play.disabled=true;$('status').textContent='音频载入失败，点这里重试';$('status').disabled=false}
+  player.src=blob;player.load()
+ }catch{if(token===seq){$('status').textContent='请检查网络或使用家庭专属链接重试';$('status').disabled=false}}
+}
+$('status').onclick=()=>load(hist.value);hist.onchange=()=>load(hist.value)
+play.onclick=toggle;player.onplay=player.onpause=state;player.ontimeupdate=update
+$('seek').oninput=e=>jump(+e.target.value)
+async function refresh(){
+ if(document.hidden||!seen)return
+ try{const [day]=await get('days');if(day>seen){if(!sample&&player.paused&&player.currentTime<1&&hist.value===seen)load();else $('fresh').hidden=false}}catch{}
+}
+$('fresh').onclick=()=>{$('fresh').hidden=true;load()}
+document.addEventListener('visibilitychange',refresh);setInterval(refresh,60000)
+$('free').onclick=()=>{if(sample)load('2026-12-16')}
+$('doubao').onclick=()=>{if(!sample)load('2026-12-16',true)}
+state();load(null,new URLSearchParams(location.search).get('voice')==='doubao')
+</script></html>
