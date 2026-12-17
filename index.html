@@ -27,7 +27,7 @@
 <path d="M0 182Q97 169 211 196Q274 152 435 174T620 163V200H0" fill="#145869"/>
 <path d="M203 200Q260 175 357 174Q270 182 254 200" fill="#ffdf85"/>
 </svg><div class="caption"><span>晨间电台</span><strong id="date">早上好</strong><small id="weekday">每天早上七点</small></div></div>
-<div class="panel"><div class="top"><b id="now">正在取回节目…</b><span id="speaker" class="tag">AI 语音 · 晓晓</span></div>
+<div class="panel"><div class="top"><b id="now">正在取回节目…</b><span id="speaker" class="tag">AI 语音</span></div>
 <input type="range" aria-label="播放进度" id="seek" min="0" max="720" step=".1" value="0">
 <div class="row"><span id="time">00:00</span><span id="duration">12:00</span></div>
 <div class="controls"><button id="back" aria-label="后退15秒"></button><button id="play" class="play" aria-label="播放" disabled></button><button id="next" aria-label="前进15秒"></button></div>
@@ -90,9 +90,10 @@ function populate(){
  $('question').onclick=()=>jump(parts[6].start,true)
  $('duration').textContent=clock(Math.round(issue.seconds));$('seek').max=issue.seconds
  $('versions').hidden=issue.date!=='2026-12-16'
- $('speaker').textContent=sample?'AI 语音 · 豆包小雅':'AI 语音 · 晓晓'
+ const xiaoya=sample||issue.voice==='multi_female_wenrouxiaoya_v3_uranus_bigtts'
+ $('speaker').textContent=xiaoya?'AI 语音 · 温柔小雅':'AI 语音 · 晓晓'
  $('free').setAttribute('aria-pressed',String(!sample));$('doubao').setAttribute('aria-pressed',String(sample))
- $('save').download='少年看世界-'+issue.date+(sample?'-温柔小雅':'-晓晓')+'.mp3'
+ $('save').download='少年看世界-'+issue.date+(xiaoya?'-温柔小雅':'-晓晓')+'.mp3'
 }
 async function track(url,turn){
  const step=512*1024
